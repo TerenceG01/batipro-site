@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquettes - BATI.PRO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f0f0; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 30px; color: #1E3A5F; }
+        .nav-maquettes { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .nav-maquettes a { padding: 10px 20px; background: #1E3A5F; color: white; text-decoration: none; border-radius: 5px; }
+        .nav-maquettes a:hover, .nav-maquettes a.active { background: #E67E22; }
+        .maquette { display: none; max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); overflow: hidden; }
+        .maquette.active { display: block; }
+        .wireframe { border: 2px dashed #ccc; margin: 10px; padding: 20px; text-align: center; background: #fafafa; min-height: 100px; }
+        .wireframe.hero { min-height: 300px; background: linear-gradient(135deg, #1E3A5F 0%, #2c5282 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+        .wireframe.header { background: #1E3A5F; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; }
+        .wireframe.footer { background: #1E3A5F; color: white; padding: 30px; }
+        .wireframe h2 { margin-bottom: 10px; }
+        .wireframe p { color: #666; font-size: 14px; }
+        .wireframe.hero p { color: #ddd; }
+        .btn-placeholder { display: inline-block; padding: 15px 30px; background: #E67E22; color: white; border-radius: 5px; margin-top: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px; }
+        .card { border: 2px dashed #ccc; padding: 20px; text-align: center; background: #fafafa; border-radius: 8px; }
+        .card .icon { font-size: 40px; margin-bottom: 10px; }
+        .section-title { text-align: center; padding: 30px 20px 10px; }
+        .section-title h2 { color: #1E3A5F; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links span { opacity: 0.8; }
+        .logo { font-weight: bold; font-size: 20px; }
+        .cta-header { background: #E67E22; padding: 10px 20px; border-radius: 5px; }
+        .form-placeholder { border: 2px dashed #E67E22; padding: 30px; margin: 20px; background: #fff9f5; border-radius: 8px; }
+        .form-field { background: #eee; height: 40px; margin: 10px 0; border-radius: 5px; }
+        .testimonial { border-left: 4px solid #E67E22; padding: 15px; margin: 10px 0; background: #fafafa; text-align: left; }
+        .gallery-item { aspect-ratio: 4/3; background: linear-gradient(45deg, #ddd, #eee); display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .map-placeholder { height: 250px; background: linear-gradient(45deg, #e8e8e8, #d0d0d0); display: flex; align-items: center; justify-content: center; margin: 20px; border-radius: 8px; }
+        .stats { display: flex; justify-content: center; gap: 50px; padding: 30px; background: #f5f5f5; }
+        .stat { text-align: center; }
+        .stat .number { font-size: 36px; font-weight: bold; color: #E67E22; }
+        .stat .label { color: #666; }
+        @media (max-width: 768px) {
+            .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; gap: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Maquettes Wireframe — BATI.PRO</h1>
+    
+    <nav class="nav-maquettes">
+        <a href="#" onclick="showMaquette('accueil')" class="active" id="nav-accueil">Accueil</a>
+        <a href="#" onclick="showMaquette('services')" id="nav-services">Services</a>
+        <a href="#" onclick="showMaquette('realisations')" id="nav-realisations">Réalisations</a>
+        <a href="#" onclick="showMaquette('apropos')" id="nav-apropos">À propos</a>
+        <a href="#" onclick="showMaquette('contact')" id="nav-contact">Contact</a>
+    </nav>
+
+    <!-- PAGE ACCUEIL -->
+    <div class="maquette active" id="maquette-accueil">
+        <div class="wireframe header">
+            <div class="logo">🏠 BATI.PRO</div>
+            <div class="nav-links">
+                <span>Accueil</span>
+                <span>Services</span>
+                <span>Réalisations</span>
+                <span>À propos</span>
+                <span>Contact</span>
+            </div>
+            <div>
+                <span style="margin-right:15px">📞 01 56 05 79 78</span>
+                <span class="cta-header">Devis gratuit</span>
+            </div>
+        </div>
+        
+        <div class="wireframe hero">
+            <h2>Votre partenaire BTP depuis 2012</h2>
+            <p>Rénovation • Plomberie • Électricité • Peinture • Maçonnerie</p>
+            <div><span class="btn-placeholder">Demander un devis gratuit</span></div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Nos Services</h2>
+            <p>Des solutions complètes pour tous vos travaux</p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card"><div class="icon">🔨</div><strong>Rénovation</strong><p>Appartements & maisons</p></div>
+            <div class="card"><div class="icon">🚿</div><strong>Plomberie</strong><p>Installation & dépannage</p></div>
+            <div class="card"><div class="icon">⚡</div><strong>Électricité</strong><p>Mise aux normes</p></div>
+            <div class="card"><div class="icon">🎨</div><strong>Peinture</strong><p>Intérieur & extérieur</p></div>
+            <div class="card"><div class="icon">🧱</div><strong>Maçonnerie</strong><p>Murs & cloisons</p></div>
+            <div class="card"><div class="icon">🏠</div><strong>Ravalement</strong><p>Façades & isolation</p></div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat"><div class="number">13+</div><div class="label">Années d'expérience</div></div>
+            <div class="stat"><div class="number">500+</div><div class="label">Projets réalisés</div></div>
+            <div class="stat"><div class="number">100%</div><div class="label">Clients satisfaits</div></div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Ce que disent nos clients</h2>
+        </div>
+        
+        <div style="padding: 0 20px 20px;">
+            <div class="testimonial">
+                <strong>⭐⭐⭐⭐⭐ Marie D.</strong> - Rénovation salle de bain
+                <p>"Équipe très professionnelle et réactive. Je recommande vivement !"</p>
+            </div>
+            <div class="testimonial">
+                <strong>⭐⭐⭐⭐⭐ Philippe L.</strong> - Ravalement façade
+                <p>"Excellent travail. Propre, soigné, et bon rapport qualité-prix."</p>
+            </div>
+        </div>
+        
+        <div class="form-placeholder">
+            <h3>📩 Demande de devis rapide</h3>
+            <div class="grid-2">
+                <div class="form-field"></div>
+                <div class="form-field"></div>
+            </div>
+            <div class="form-field"></div>
+            <div style="text-align:center; margin-top:15px;"><span class="btn-placeholder">Envoyer</span></div>
+        </div>
+        
+        <div class="wireframe footer">
+            <div class="grid-3" style="margin:0; color: white;">
+                <div>
+                    <strong>🏠 BATI.PRO</strong><br>
+                    Votre partenaire BTP depuis 2012
+                </div>
+                <div>
+                    <strong>Contact</strong><br>
+                    📍 26 Av. Joseph Froment, 92250 La Garenne-Colombes<br>
+                    📞 01 56 05 79 78<br>
+                    ✉️ bati.pro92@orange.fr
+                </div>
+                <div>
+                    <strong>Horaires</strong><br>
+                    Lun-Ven: 8h-17h<br>
+                    Sam: 9h-17h<br>
+                    Dim: Fermé
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:20px; opacity:0.7;">
+                © 2026 BATI.PRO - Tous droits réservés | Mentions légales
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE SERVICES -->
+    <div class="maquette" id="maquette-services">
+        <div class="wireframe header">
+            <div class="logo">🏠 BATI.PRO</div>
+            <div class="nav-links"><span>Accueil</span><span><strong>Services</strong></span><span>Réalisations</span><span>À propos</span><span>Contact</span></div>
+            <div><span style="margin-right:15px">📞 01 56 05 79 78</span><span class="cta-header">Devis gratuit</span></div>
+        </div>
+        
+        <div class="section-title" style="padding-top:40px;">
+            <h2>Nos Services</h2>
+            <p>Une expertise complète pour tous vos projets de construction et rénovation</p>
+        </div>
+        
+        <div style="padding: 20px;">
+            <div class="grid-2">
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">🔨</div>
+                    <h3>Rénovation complète</h3>
+                    <p style="margin:15px 0;">Transformation totale de vos espaces : appartements, maisons, locaux commerciaux.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Rénovation appartement</li>
+                        <li>Rénovation maison</li>
+                        <li>Aménagement combles</li>
+                        <li>Extension</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">🚿</div>
+                    <h3>Plomberie</h3>
+                    <p style="margin:15px 0;">Installation, réparation et mise aux normes de vos équipements sanitaires.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Salle de bain complète</li>
+                        <li>Cuisine</li>
+                        <li>Dépannage urgent</li>
+                        <li>Chauffe-eau</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">⚡</div>
+                    <h3>Électricité</h3>
+                    <p style="margin:15px 0;">Travaux électriques conformes aux normes en vigueur.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Tableau électrique</li>
+                        <li>Prises et interrupteurs</li>
+                        <li>Éclairage LED</li>
+                        <li>Mise en conformité</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">🎨</div>
+                    <h3>Peinture</h3>
+                    <p style="margin:15px 0;">Finitions soignées pour sublimer vos intérieurs et extérieurs.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Peinture intérieure</li>
+                        <li>Peinture extérieure</li>
+                        <li>Papier peint</li>
+                        <li>Effets décoratifs</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">🧱</div>
+                    <h3>Maçonnerie</h3>
+                    <p style="margin:15px 0;">Travaux de gros œuvre et modifications structurelles.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Création d'ouvertures</li>
+                        <li>Cloisons</li>
+                        <li>Murs porteurs</li>
+                        <li>Terrasse</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:left; padding:30px;">
+                    <div class="icon">🏠</div>
+                    <h3>Ravalement</h3>
+                    <p style="margin:15px 0;">Rénovation et embellissement de vos façades.</p>
+                    <ul style="margin-left:20px; color:#666;">
+                        <li>Nettoyage façade</li>
+                        <li>Peinture extérieure</li>
+                        <li>Isolation thermique</li>
+                        <li>Imperméabilisation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-placeholder">
+            <h3>Vous avez un projet ? Contactez-nous !</h3>
+            <div style="text-align:center; margin-top:15px;"><span class="btn-placeholder">Demander un devis gratuit</span></div>
+        </div>
+        
+        <div class="wireframe footer">
+            <div style="text-align:center; opacity:0.7;">© 2026 BATI.PRO - Tous droits réservés</div>
+        </div>
+    </div>
+
+    <!-- PAGE RÉALISATIONS -->
+    <div class="maquette" id="maquette-realisations">
+        <div class="wireframe header">
+            <div class="logo">🏠 BATI.PRO</div>
+            <div class="nav-links"><span>Accueil</span><span>Services</span><span><strong>Réalisations</strong></span><span>À propos</span><span>Contact</span></div>
+            <div><span style="margin-right:15px">📞 01 56 05 79 78</span><span class="cta-header">Devis gratuit</span></div>
+        </div>
+        
+        <div class="section-title" style="padding-top:40px;">
+            <h2>Nos Réalisations</h2>
+            <p>Découvrez quelques-uns de nos projets</p>
+        </div>
+        
+        <div style="text-align:center; padding:10px;">
+            <span style="padding:8px 15px; background:#1E3A5F; color:white; border-radius:20px; margin:5px; display:inline-block;">Tous</span>
+            <span style="padding:8px 15px; background:#eee; border-radius:20px; margin:5px; display:inline-block;">Rénovation</span>
+            <span style="padding:8px 15px; background:#eee; border-radius:20px; margin:5px; display:inline-block;">Plomberie</span>
+            <span style="padding:8px 15px; background:#eee; border-radius:20px; margin:5px; display:inline-block;">Peinture</span>
+            <span style="padding:8px 15px; background:#eee; border-radius:20px; margin:5px; display:inline-block;">Ravalement</span>
+        </div>
+        
+        <div class="grid-3" style="padding:20px;">
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Rénovation salle de bain</h4>
+                <p style="color:#666; font-size:14px;">Paris 15ème</p>
+            </div>
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Rénovation appartement</h4>
+                <p style="color:#666; font-size:14px;">Neuilly-sur-Seine</p>
+            </div>
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Ravalement façade</h4>
+                <p style="color:#666; font-size:14px;">La Garenne-Colombes</p>
+            </div>
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Cuisine équipée</h4>
+                <p style="color:#666; font-size:14px;">Courbevoie</p>
+            </div>
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Peinture intérieure</h4>
+                <p style="color:#666; font-size:14px;">Levallois-Perret</p>
+            </div>
+            <div class="card">
+                <div class="gallery-item">📷 Avant/Après</div>
+                <h4 style="margin-top:10px;">Rénovation complète</h4>
+                <p style="color:#666; font-size:14px;">Boulogne-Billancourt</p>
+            </div>
+        </div>
+        
+        <div class="wireframe footer">
+            <div style="text-align:center; opacity:0.7;">© 2026 BATI.PRO - Tous droits réservés</div>
+        </div>
+    </div>
+
+    <!-- PAGE À PROPOS -->
+    <div class="maquette" id="maquette-apropos">
+        <div class="wireframe header">
+            <div class="logo">🏠 BATI.PRO</div>
+            <div class="nav-links"><span>Accueil</span><span>Services</span><span>Réalisations</span><span><strong>À propos</strong></span><span>Contact</span></div>
+            <div><span style="margin-right:15px">📞 01 56 05 79 78</span><span class="cta-header">Devis gratuit</span></div>
+        </div>
+        
+        <div class="section-title" style="padding-top:40px;">
+            <h2>À propos de BATI.PRO</h2>
+            <p>Votre artisan de confiance depuis 2012</p>
+        </div>
+        
+        <div class="grid-2" style="padding:20px;">
+            <div style="padding:20px;">
+                <h3 style="color:#1E3A5F;">Notre histoire</h3>
+                <p style="margin:15px 0; color:#666; line-height:1.8;">
+                    Fondée en 2012 à La Garenne-Colombes, BATI.PRO est une entreprise familiale spécialisée dans les travaux de rénovation et construction tous corps d'état.
+                </p>
+                <p style="margin:15px 0; color:#666; line-height:1.8;">
+                    Avec plus de 13 ans d'expérience, nous accompagnons particuliers et professionnels dans tous leurs projets de travaux en Île-de-France.
+                </p>
+            </div>
+            <div class="gallery-item" style="min-height:250px;">📷 Photo équipe / chantier</div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Nos valeurs</h2>
+        </div>
+        
+        <div class="grid-3" style="padding:0 20px 20px;">
+            <div class="card">
+                <div class="icon">✅</div>
+                <h4>Qualité</h4>
+                <p style="color:#666;">Des finitions impeccables et des matériaux de qualité</p>
+            </div>
+            <div class="card">
+                <div class="icon">⏰</div>
+                <h4>Ponctualité</h4>
+                <p style="color:#666;">Respect des délais et des engagements</p>
+            </div>
+            <div class="card">
+                <div class="icon">💬</div>
+                <h4>Transparence</h4>
+                <p style="color:#666;">Devis détaillés et communication claire</p>
+            </div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Nos certifications</h2>
+        </div>
+        
+        <div class="grid-4" style="padding:0 20px 20px;">
+            <div class="card">🛡️<br><strong>Garantie décennale</strong></div>
+            <div class="card">🛡️<br><strong>RC Pro</strong></div>
+            <div class="card">🏅<br><strong>RGE</strong></div>
+            <div class="card">🏅<br><strong>Qualibat</strong></div>
+        </div>
+        
+        <div class="wireframe footer">
+            <div style="text-align:center; opacity:0.7;">© 2026 BATI.PRO - Tous droits réservés</div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTACT -->
+    <div class="maquette" id="maquette-contact">
+        <div class="wireframe header">
+            <div class="logo">🏠 BATI.PRO</div>
+            <div class="nav-links"><span>Accueil</span><span>Services</span><span>Réalisations</span><span>À propos</span><span><strong>Contact</strong></span></div>
+            <div><span style="margin-right:15px">📞 01 56 05 79 78</span><span class="cta-header">Devis gratuit</span></div>
+        </div>
+        
+        <div class="section-title" style="padding-top:40px;">
+            <h2>Contactez-nous</h2>
+            <p>Demandez votre devis gratuit</p>
+        </div>
+        
+        <div class="grid-2" style="padding:20px;">
+            <div class="form-placeholder" style="margin:0;">
+                <h3>📩 Formulaire de devis</h3>
+                <div class="grid-2" style="margin:15px 0;">
+                    <div><label style="font-size:14px; color:#666;">Nom *</label><div class="form-field"></div></div>
+                    <div><label style="font-size:14px; color:#666;">Prénom *</label><div class="form-field"></div></div>
+                </div>
+                <div class="grid-2" style="margin:15px 0;">
+                    <div><label style="font-size:14px; color:#666;">Email *</label><div class="form-field"></div></div>
+                    <div><label style="font-size:14px; color:#666;">Téléphone *</label><div class="form-field"></div></div>
+                </div>
+                <div style="margin:15px 0;">
+                    <label style="font-size:14px; color:#666;">Type de travaux *</label>
+                    <div class="form-field"></div>
+                </div>
+                <div style="margin:15px 0;">
+                    <label style="font-size:14px; color:#666;">Adresse du chantier</label>
+                    <div class="form-field"></div>
+                </div>
+                <div style="margin:15px 0;">
+                    <label style="font-size:14px; color:#666;">Description du projet *</label>
+                    <div class="form-field" style="height:100px;"></div>
+                </div>
+                <div style="text-align:center;"><span class="btn-placeholder">Envoyer ma demande</span></div>
+            </div>
+            
+            <div style="padding:20px;">
+                <div class="card" style="margin-bottom:20px; text-align:left;">
+                    <h4>📍 Adresse</h4>
+                    <p style="color:#666; margin-top:10px;">26 Avenue Joseph Froment<br>92250 La Garenne-Colombes</p>
+                </div>
+                <div class="card" style="margin-bottom:20px; text-align:left;">
+                    <h4>📞 Téléphone</h4>
+                    <p style="color:#E67E22; font-size:20px; margin-top:10px;">01 56 05 79 78</p>
+                </div>
+                <div class="card" style="margin-bottom:20px; text-align:left;">
+                    <h4>✉️ Email</h4>
+                    <p style="color:#666; margin-top:10px;">bati.pro92@orange.fr</p>
+                </div>
+                <div class="card" style="text-align:left;">
+                    <h4>🕐 Horaires</h4>
+                    <p style="color:#666; margin-top:10px;">
+                        Lun-Ven: 8h00 - 17h00<br>
+                        Samedi: 9h00 - 17h00<br>
+                        Dimanche: Fermé
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="map-placeholder">
+            🗺️ Google Maps - 26 Av. Joseph Froment, La Garenne-Colombes
+        </div>
+        
+        <div class="wireframe footer">
+            <div style="text-align:center; opacity:0.7;">© 2026 BATI.PRO - Tous droits réservés</div>
+        </div>
+    </div>
+
+    <script>
+        function showMaquette(page) {
+            // Hide all maquettes
+            document.querySelectorAll('.maquette').forEach(m => m.classList.remove('active'));
+            // Remove active from all nav
+            document.querySelectorAll('.nav-maquettes a').forEach(a => a.classList.remove('active'));
+            // Show selected maquette
+            document.getElementById('maquette-' + page).classList.add('active');
+            // Activate nav
+            document.getElementById('nav-' + page).classList.add('active');
+        }
+    </script>
+</body>
+</html>
